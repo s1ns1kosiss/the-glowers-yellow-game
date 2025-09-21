@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#FFEAA7">
+    <title>El Jardín del Amor - Flores Amarillas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Pantalla de bienvenida -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1 class="game-title">🌻 El Jardín del Amor 🌻</h1>
+                <p class="subtitle">Un regalo especial lleno de flores amarillas</p>
+                <div class="flower-decoration">🌸🌼🌻🌼🌸</div>
+                <button id="start-btn" class="start-button">Comenzar Aventura</button>
+                <div class="hearts">💕💖💕💖💕</div>
+            </div>
+        </div>
+
+        <!-- Pantalla de niveles -->
+        <div id="levels-screen" class="screen">
+            <div class="levels-header">
+                <h2>Niveles del Jardín</h2>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text">0 de 4 niveles completados</p>
+                <button id="stats-btn" class="stats-button">📊 Estadísticas</button>
+            </div>
+            
+            <div class="levels-grid">
+                <div class="level-card" data-level="1">
+                    <div class="level-icon">🌱</div>
+                    <h3>Nivel 1</h3>
+                    <p>Plantando el Amor</p>
+                    <div class="level-status unlocked">Disponible</div>
+                </div>
+                
+                <div class="level-card locked" data-level="2">
+                    <div class="level-icon">🧩</div>
+                    <h3>Nivel 2</h3>
+                    <p>Puzzle de Flores</p>
+                    <div class="level-status">Bloqueado</div>
+                </div>
+                
+                <div class="level-card locked" data-level="3">
+                    <div class="level-icon">🎯</div>
+                    <h3>Nivel 3</h3>
+                    <p>Cazador de Flores</p>
+                    <div class="level-status">Bloqueado</div>
+                </div>
+                
+                <div class="level-card locked" data-level="4">
+                    <div class="level-icon">🏡</div>
+                    <h3>Nivel 4</h3>
+                    <p>Jardín Perfecto</p>
+                    <div class="level-status">Bloqueado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla del juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button id="back-btn" class="back-button">← Volver</button>
+                <h2 id="level-title">Nivel 1: Plantando el Amor</h2>
+                <div class="level-info">
+                    <span id="level-progress">0/5 flores</span>
+                </div>
+            </div>
+            
+            <div id="game-area">
+                <!-- El contenido del juego se cargará aquí dinámicamente -->
+            </div>
+            
+            <div id="message-area">
+                <div id="romantic-message" class="romantic-message">
+                    <p>🌻 Toca la tierra para plantar una semilla de amor...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de nivel completado -->
+        <div id="level-complete-screen" class="screen">
+            <div class="complete-content">
+                <div class="celebration">🎉✨🎉</div>
+                <h2>¡Nivel Completado!</h2>
+                <div id="complete-message" class="complete-message">
+                    <p>El amor comienza con una semilla...</p>
+                </div>
+                <div class="flowers-celebration">🌻🌼🌸🌻🌼</div>
+                <button id="next-level-btn" class="next-button">Siguiente Nivel</button>
+                <button id="back-to-levels-btn" class="back-to-levels-button">Ver Todos los Niveles</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de estadísticas -->
+        <div id="stats-screen" class="screen">
+            <div class="stats-content">
+                <div class="stats-header">
+                    <h2>📊 Estadísticas del Amor</h2>
+                    <button id="back-from-stats-btn" class="back-button">← Volver</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🌻</div>
+                        <div class="stat-info">
+                            <h3>Flores Plantadas</h3>
+                            <p id="stat-flowers-planted">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🧩</div>
+                        <div class="stat-info">
+                            <h3>Parejas Encontradas</h3>
+                            <p id="stat-pairs-matched">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <h3>Flores Capturadas</h3>
+                            <p id="stat-flowers-caught">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🏡</div>
+                        <div class="stat-info">
+                            <h3>Decoraciones Colocadas</h3>
+                            <p id="stat-decorations-placed">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="achievements-section">
+                    <h3>🏆 Logros Desbloqueados</h3>
+                    <div id="achievements-list" class="achievements-list">
+                        <p style="color: #636e72; text-align: center; margin: 20px 0;">
+                            ¡Completa niveles para desbloquear logros!
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="time-stats">
+                    <h3>⏰ Tiempo de Juego</h3>
+                    <p id="total-time-played">Tiempo total: 0 minutos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla final -->
+        <div id="final-screen" class="screen">
+            <div class="final-content">
+                <div class="final-decoration">🌻🌻🌻</div>
+                <h2>¡Felicidades!</h2>
+                <div id="final-message" class="final-message">
+                    <p>Has completado todo el jardín del amor.</p>
+                    <p>Eres la flor más hermosa de mi vida. 💕</p>
+                </div>
+                <div class="final-garden">
+                    <div class="flower">🌻</div>
+                    <div class="flower">🌼</div>
+                    <div class="flower">🌸</div>
+                    <div class="flower">🌻</div>
+                    <div class="flower">🌼</div>
+                </div>
+                <button id="restart-btn" class="restart-button">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

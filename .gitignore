@@ -1,0 +1,5 @@
+# Archivos que no queremos subir a GitHub
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
